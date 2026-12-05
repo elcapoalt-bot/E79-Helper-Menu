@@ -1,0 +1,46 @@
+E79 HELPER MENU — BROWSER-ONLY BUILD GUIDE
+===========================================
+
+This package is still SOURCE CODE, not an APK. It includes a GitHub Actions
+workflow so GitHub's servers can compile the APK. You can do the steps in a
+web browser; no Android Studio or separate build app is required.
+
+PART A — BUILD THE APK USING A BROWSER
+--------------------------------------
+1. Sign in to https://github.com (create a free account if needed).
+2. Create a new repository. Name it: E79-Helper-Menu
+3. Set it to Private or Public, then create it.
+4. On the new repository page, choose "Add file" > "Upload files".
+5. Extract this ZIP on your PC. Upload ALL files and folders from the
+   extracted project into the repository root. IMPORTANT: include the hidden
+   .github folder and its workflows/build-apk.yml file.
+   If your browser's file picker does not show hidden files, enable
+   "show hidden files" in the picker or use GitHub's web editor to create
+   .github/workflows/build-apk.yml and paste the workflow from this ZIP.
+6. Commit the uploaded files to the main branch.
+7. Open the repository's "Actions" tab.
+8. Select "Build Quest APK" on the left and click "Run workflow".
+9. Wait for the run to finish with a green check.
+10. Open the completed run, scroll to "Artifacts", and download
+    "E79-Helper-Menu-APK". GitHub downloads this artifact as a ZIP.
+11. Extract that artifact ZIP. Inside is app-debug.apk.
+
+PART B — UPLOAD APK TO GOFILE USING A BROWSER
+---------------------------------------------
+1. Open https://gofile.io in your browser.
+2. Use its upload/select-file control and choose app-debug.apk.
+3. Wait for upload to finish, then copy the share/download link.
+4. Open that link in the Quest browser and download the APK.
+5. Quest may block direct APK installation from the browser. If so, the
+   headset's system settings must allow installation from that source.
+   This project does not include a built-in installer.
+
+IMPORTANT FEATURE LIMITS
+------------------------
+This APK is the existing standalone Android Helper Menu app. It does NOT
+implement a global B-button shortcut, controller-following hand panel, or
+overlay injection into Animal Company. An ordinary Android app cannot
+assume access to those controls while another immersive game is active.
+This workflow only builds the existing app; it does not add those VR features.
+
+The APK produced is a debug-signed test build, not a Play Store release.
